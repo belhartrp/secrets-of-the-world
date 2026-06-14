@@ -1,0 +1,117 @@
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: #fff;
+  color: #000;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  overflow: hidden;
+}
+
+body.dark {
+  background: #000;
+}
+body.fadeToWhite {
+  transition: background-color 6s linear;
+  background: #fff;
+}
+
+/* STAGE FULLSCREEN */
+.box {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* LAYER CENTER: 1 titik center yang sama untuk semua (narasi & gambar) */
+.center-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center; /* center horizontal + vertikal [web:103] */
+  text-align: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+/* NARASI */
+#text {
+  width: min(920px, 92vw);
+  font-size: clamp(24px, 4.5vw, 48px);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: pre-wrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.cursor::after {
+  content: '▍';
+  margin-left: 6px;
+  display: inline-block;
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* COUNTDOWN */
+.countdown-layer {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  z-index: 999;
+}
+.countdown-layer.show {
+  display: grid;
+}
+
+.count {
+  display: none;
+  font-weight: 900;
+  line-height: 1;
+  text-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+  animation: pop 1s ease-out;
+  font-size: 55vmin;
+}
+.count.show {
+  display: block;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* FINAL IMAGE */
+#finalImage {
+  opacity: 0;
+  transition: opacity 4s ease;
+  pointer-events: none;
+}
+#finalImage.show {
+  opacity: 1;
+}
+
+#finalImage img {
+  max-width: 80vw;
+  max-height: 80vh;
+  object-fit: contain; /* jaga aspek rasio, muat ke box [web:182] */
+  display: block;
+}
